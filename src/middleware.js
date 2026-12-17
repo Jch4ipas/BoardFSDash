@@ -1,8 +1,7 @@
-import NextAuth from 'next-auth';
-import { authConfig } from '../auth.config';
 import { NextResponse } from "next/server";
 
-const { auth } = NextAuth(authConfig);
+// dev/no-auth branch: authentication is disabled so the backoffice can be
+// used without an EPFL account. Never deploy this branch.
 
 export default async function middleware(req) {
   const isAllowed = process.env.ALLOW_EXTERNAL_ACCESS === "true";
@@ -13,7 +12,7 @@ export default async function middleware(req) {
   if (!isAllowed) {
     return new NextResponse('Accès interdit depuis ce réseau', { status: 403 });
   }
-  return auth(req);
+  return NextResponse.next();
 }
 
 

@@ -14,16 +14,14 @@
  * Server component: resolves session and locale before rendering so there
  * is no client-side waterfall for auth or i18n data.
  */
-import { auth } from "@/services/auth";
 import { getUserLocale } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import LanguageSelector from "./LanguageSelector";
-import SessionDropdown from "./SessionDropdown";
 
 export default async function AdminHeader() {
-  const [session, locale, t] = await Promise.all([
-    auth(),
+  // dev/no-auth branch: no session, so no session dropdown.
+  const [locale, t] = await Promise.all([
     getUserLocale(),
     getTranslations("header"),
   ]);
@@ -79,7 +77,6 @@ export default async function AdminHeader() {
           </ul>
         </div>
 
-        <SessionDropdown session={session} />
         <LanguageSelector currentLocale={locale} />
       </div>
     </header>

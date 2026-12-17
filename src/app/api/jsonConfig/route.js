@@ -3,7 +3,6 @@ import path from "path";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { notifyClients } from "../events/route";
-import { auth } from "@/services/auth";
 
 const filePath = path.join(process.cwd(), "data", "data.json");
 
@@ -25,11 +24,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  const session = await auth();
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
+  // dev/no-auth branch: no session check, anyone can save the config.
   const { version, data } = await request.json();
 
   // Optimistic concurrency: reject if the config changed since the client
